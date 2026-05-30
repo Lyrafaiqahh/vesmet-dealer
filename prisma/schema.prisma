@@ -1,0 +1,49 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Product {
+  id           String   @id @default(uuid())
+  name         String
+  price        Int      // Raw integer price (e.g. 52000000)
+  category     String   // TOURING, URBAN, SPORT
+  colorName    String
+  colorHex     String
+  image        String   @default("")
+  year         String   @default("2025")
+  engine       String?
+  capacity     String?
+  transmission String?
+  tagline      String?
+  description  String?
+  specs        Json?    // To store key-value specifications
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Booking {
+  id            String   @id @default(uuid())
+  name          String
+  phone         String
+  email         String
+  preferredDate DateTime
+  model         String
+  notes         String?
+  status        String   @default("Pending") // Pending, Dihubungi, Selesai
+  createdAt     DateTime @default(now())
+}
+
+model Testimonial {
+  id           String   @id @default(uuid())
+  reviewerName String
+  reviewerCity String
+  rating       Int      @default(5)
+  quote        String
+  isApproved   Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
